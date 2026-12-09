@@ -7,5 +7,12 @@ resource "aws_backup_logically_air_gapped_vault" "backup_logically_air_gapped_va
   encryption_key_arn = each.value.encryption_key_arn
   region             = each.value.region
   tags               = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
